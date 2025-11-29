@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Minimal URL Shortener</title>
+  <meta name="description" content="Sleek, minimalist, dark-themed URL shortener." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://is.gd" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <noscript>
+    <div class="noscript">JavaScript is required to use this application.</div>
+  </noscript>
+
+  <main class="app">
+    <section class="card" aria-label="URL Shortener">
+      <h1 class="title">URL Shortener</h1>
+      <p class="subtitle">Paste a long URL, then transform it into a short link.</p>
+
+      <div class="input-group">
+        <input id="url-input" type="url" inputmode="url" autocomplete="off" placeholder="https://example.com/very/long/url" aria-label="Long URL input" />
+        <button id="shorten-btn" class="btn primary" aria-live="polite">
+          <span class="btn-label">Transform</span>
+          <span class="btn-spinner" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div id="result" class="result" aria-live="polite" aria-atomic="true">
+        <div class="result-row hidden" id="result-row">
+          <a id="short-url" class="short-url" href="#" target="_blank" rel="noopener noreferrer"></a>
+          <button id="copy-btn" class="btn ghost" disabled>
+            <span class="copy-label">Copy</span>
+          </button>
+          <span id="copy-feedback" class="copy-feedback" role="status" aria-live="polite" aria-atomic="true"></span>
+        </div>
+        <div id="status" class="status" role="status" aria-live="polite" aria-atomic="true"></div>
+      </div>
+
+      <div class="footnote">
+        <span>Powered by</span>
+        <a href="https://is.gd/" target="_blank" rel="noopener noreferrer">is.gd</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
